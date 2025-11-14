@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Inicio - Biblioteca{% endblock %}
+{% block content %}
+
+<section class="text-center mb-5">
+  <h2 class="fw-bold">Bienvenido a la Biblioteca Virtual</h2>
+  <p class="text-muted">Explora, aprende y disfruta del conocimiento.</p>
+</section>
+
+<section class="mt-4">
+  <h4 class="mb-3">Últimos libros</h4>
+  <div class="table-responsive shadow-sm">
+    <table class="table table-striped align-middle text-center" id="tabla-libros-home">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+{% endblock %}

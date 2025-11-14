@@ -1,0 +1,81 @@
+:root{
+  --bg:#fbf7f0;
+  --accent:#2b4162;
+  --muted:#7a6c5a;
+  --card:#ffffff;
+}
+
+body{
+  font-family: 'Manrope', sans-serif;
+  background: var(--bg);
+  color: #222;
+}
+
+.nav-bg{
+  background: linear-gradient(90deg, #2b4162, #1f2b3a);
+}
+
+.navbar-brand{
+  font-weight:700;
+  letter-spacing: .3px;
+}
+
+.container{
+  max-width:1100px;
+}
+
+.table thead th{
+  background: rgba(43,65,98,0.06);
+}
+
+.btn-primary{
+  background: var(--accent);
+  border: none;
+}
+
+h1, h2, h3 {
+  color: #1f2b3a;
+}
+
+.text-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table-header th {
+  background-color: #e6ebf4;
+  color: #1f2b3a;
+  font-weight: 600;
+}
+
+.table td, .table th {
+  vertical-align: middle;
+}
+
+.btn-edit, .btn-delete {
+  min-width: 90px;
+  border: none;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin: 2px;
+  transition: 0.2s ease;
+  display: inline-block;
+}
+
+.btn-edit {
+  background-color: #009cf7;
+}
+
+.btn-edit:hover {
+  background-color: #1874a9;
+}
+
+.btn-delete {
+  background-color: #ff4d4d;
+}
+
+.btn-delete:hover {
+  background-color: #d93c3c;
+}

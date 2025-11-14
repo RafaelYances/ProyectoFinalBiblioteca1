@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Libros{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3 class="fw-bold">Gestión de libros</h3>
+  <a href="/" class="btn btn-secondary">← Volver al inicio</a>
+</div>
+
+{% if current_user.is_authenticated and current_user.is_admin() %}
+  <button class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#registroModal">
+    + Registrar libro
+  </button>
+{% endif %}
+
+<div class="table-responsive shadow-sm mt-4">
+  <table id="tabla-libros" class="table table-striped align-middle text-center">
+      <thead></thead>
+      <tbody></tbody>
+  </table>
+</div>
+
+<!-- Modal para registrar libro -->
+<div class="modal fade" id="registroModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <form id="registro-form" class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">Registrar nuevo libro</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Título</label>
+            <input type="text" name="titulo" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Autor</label>
+            <input type="text" name="autor" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">ISBN</label>
+            <input type="text" name="isbn" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Editorial</label>
+            <input type="text" name="editorial" class="form-control">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Ejemplares</label>
+            <input type="number" name="ejemplares" class="form-control" value="1" min="1">
+          </div>
+          <div class="col-md-8">
+            <label class="form-label">Género</label>
+            <input type="text" name="genero" class="form-control">
+          </div>
+          <div class="col-12">
+            <label class="form-label">Sinopsis</label>
+            <textarea name="sinopsis" rows="3" class="form-control"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-success" type="submit">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal para editar libro -->
+<div class="modal fade" id="editarLibroModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <form id="editar-form" class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Editar libro</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Título</label>
+            <input type="text" name="titulo" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Autor</label>
+            <input type="text" name="autor" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">ISBN</label>
+            <input type="text" name="isbn" class="form-control" readonly>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Editorial</label>
+            <input type="text" name="editorial" class="form-control">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Ejemplares</label>
+            <input type="number" name="ejemplares" class="form-control" min="1">
+          </div>
+          <div class="col-md-8">
+            <label class="form-label">Género</label>
+            <input type="text" name="genero" class="form-control">
+          </div>
+          <div class="col-12">
+            <label class="form-label">Sinopsis</label>
+            <textarea name="sinopsis" rows="3" class="form-control"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-primary" type="submit">Guardar cambios</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

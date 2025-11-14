@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Ingresar{% endblock %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <h3 class="mb-3">Iniciar sesión</h3>
+      <form id="login-form" method="post">
+        {{ form.hidden_tag() }}
+        <div class="mb-3">
+          {{ form.email.label(class="form-label") }}
+          {{ form.email(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.password.label(class="form-label") }}
+          {{ form.password(class="form-control") }}
+        </div>
+        <button class="btn btn-primary" type="submit">Ingresar</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('login-form').addEventListener('submit', async function(e){
+      e.preventDefault();
+      const form = e.target;
+      const data = new FormData(form);
+      try {
+        const resp = await fetch('/login', { method: 'POST', body: data });
+        const json = await resp.json();
+        if (resp.ok) {
+          Swal.fire('Éxito', json.msg, 'success').then(()=> window.location.href = '/');
+        } else {
+          Swal.fire('Error', json.msg || 'Credenciales inválidas', 'error');
+        }
+      } catch (err){
+        Swal.fire('Error','Error en la petición','error');
+      }
+    });
+  </script>
+{% endblock %}
